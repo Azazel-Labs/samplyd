@@ -1,4 +1,11 @@
+<div align="center">
+
 # samplyd
+
+[![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](LICENSE)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
+
+</div>
 
 Keep an elevated [samply](https://github.com/mstange/samply) ready as a background service, and
 drive it from **any unprivileged process** (scripts, CI steps, AI agents) without UAC prompts.
