@@ -872,7 +872,7 @@ fn is_trace(path: &Path) -> bool {
 fn leftover_traces(dir: &Path, stem: Option<&str>) -> Vec<PathBuf> {
     samply_files(dir)
         .into_iter()
-        .filter(|(path, s)| is_trace(path) && stem.map_or(true, |stem| stem == s))
+        .filter(|(path, s)| is_trace(path) && stem.is_none_or(|stem| stem == s))
         .map(|(path, _)| path)
         .collect()
 }
@@ -953,7 +953,7 @@ async fn clean(shared: &Arc<Shared>, keep: Option<usize>) -> Result<Response> {
                 None => sessions.push((stem, time, vec![path])),
             }
         }
-        sessions.sort_by(|a, b| b.1.cmp(&a.1));
+        sessions.sort_by_key(|a| std::cmp::Reverse(a.1));
         files.extend(sessions.into_iter().skip(keep).flat_map(|(.., paths)| paths));
     }
     let (removed, freed) = remove_traces(files, true).await;

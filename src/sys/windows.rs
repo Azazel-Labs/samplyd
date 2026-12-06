@@ -391,11 +391,11 @@ pub fn resume_child(child: &std::process::Child) -> Result<()> {
     use std::os::windows::io::AsRawHandle;
     type NtResumeProcess = unsafe extern "system" fn(HANDLE) -> i32;
     unsafe {
-        let ntdll = GetModuleHandleA(b"ntdll.dll\0".as_ptr());
+        let ntdll = GetModuleHandleA(c"ntdll.dll".as_ptr().cast());
         if ntdll.is_null() {
             bail!("ntdll not loaded?");
         }
-        let f = GetProcAddress(ntdll, b"NtResumeProcess\0".as_ptr())
+        let f = GetProcAddress(ntdll, c"NtResumeProcess".as_ptr().cast())
             .ok_or_else(|| anyhow!("NtResumeProcess not found"))?;
         let f: NtResumeProcess = std::mem::transmute(f);
         let st = f(child.as_raw_handle() as HANDLE);
